@@ -1,4 +1,4 @@
-<!-- mcp-name: io.github.YOUR-GITHUB-USERNAME/zultx-whale-radar -->
+<!-- mcp-name: io.github.ZultX/zultx-whale-radar -->
 
 <p align="center"><img src="assets/logo-512.png" width="120" alt="ZultX logo"></p>
 
@@ -77,7 +77,7 @@ See the x402 docs: https://www.x402.org
 
 ## Links
 
-Website https://www.zultx.online · MCP page https://www.zultx.online/mcp · Developers https://www.zultx.online/developers
+Website https://www.zultx.online · GitHub https://github.com/ZultX/ZultX · MCP page https://www.zultx.online/mcp · Developers https://www.zultx.online/developers
 
 ## License
 

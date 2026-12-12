@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.zultx/zultx-whale-radar",
+  "name": "io.github.ZultX/zultx-whale-radar",
   "title": "ZultX Whale Radar",
   "description": "Whale-buy data and token trust scores for Solana and Base. Free tools plus pay-per-call tools in USDC (x402).",
   "version": "1.0.0",
