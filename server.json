@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.YOUR-GITHUB-USERNAME/zultx-whale-radar",
+  "name": "io.github.zultx/zultx-whale-radar",
   "title": "ZultX Whale Radar",
   "description": "Whale-buy data and token trust scores for Solana and Base. Free tools plus pay-per-call tools in USDC (x402).",
   "version": "1.0.0",
   "websiteUrl": "https://www.zultx.online/mcp",
   "repository": {
-    "url": "https://github.com/YOUR-GITHUB-USERNAME/zultx-mcp",
+    "url": "https://github.com/ZultX/zultx-mcp",
     "source": "github"
   },
   "remotes": [
