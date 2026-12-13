@@ -3,8 +3,17 @@
   "name": "io.github.ZultX/zultx-whale-radar",
   "title": "ZultX Whale Radar",
   "description": "Whale buys and token trust scores for Solana and Base. Free tools plus pay-per-call (x402).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.zultx.online/mcp",
+  "icons": [
+    {
+      "src": "https://www.zultx.online/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/ZultX/ZultX",
     "source": "github"
