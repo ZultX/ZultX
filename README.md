@@ -79,6 +79,8 @@ See the x402 docs: https://www.x402.org
 
 Website https://www.zultx.online · GitHub https://github.com/ZultX/ZultX · MCP page https://www.zultx.online/mcp · Developers https://www.zultx.online/developers
 
+Built by [Hardik Z. Sharma](https://portfolio.zultx.online), founder of [ZultX](https://www.zultx.online).
+
 ## License
 
 Documentation in this repository is MIT licensed. The hosted service is operated by ZultX.
