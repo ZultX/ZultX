@@ -44,6 +44,22 @@ Arguments are checked **before** payment is requested, so a malformed call is ne
 }
 ```
 
+**Claude Code:**
+
+```bash
+claude mcp add --transport http zultx https://www.zultx.online/api/mcp
+```
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "zultx": { "type": "http", "url": "https://www.zultx.online/api/mcp" }
+  }
+}
+```
+
 **Claude** (claude.ai / Claude Desktop): add a custom connector and paste `https://www.zultx.online/api/mcp`.
 
 **Test from a terminal:**
@@ -57,9 +73,67 @@ Agents and bots with an x402 wallet can use every tool.
 
 ## Paying with x402
 
-When a paid tool is called without payment, the server answers `402 Payment Required` with the price,
-network (Base) and receiving address. An x402-capable client signs a USDC payment, retries, and gets the data.
-See the x402 docs: https://www.x402.org
+ZultX uses the [x402 MCP transport](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md).
+When a paid tool is called without payment, the reply is an MCP tool result with `isError: true` whose
+`structuredContent` holds the payment requirements (price, network, receiving address). An x402-capable client signs a
+USDC payment, repeats the call with it in `_meta["x402/payment"]`, and gets the data.
+
+You need a wallet holding USDC on Base. No ETH is needed for gas.
+
+An example client is in [`examples/paid-call.mjs`](examples/paid-call.mjs). It refuses to pay more than $0.05 per call.
+
+```bash
+cd examples
+npm install
+PRIVATE_KEY=0x... node paid-call.mjs scan_token_whales '{"address":"So11111111111111111111111111111111111111112"}'
+```
+
+Use a separate wallet with only a few dollars in it, and never commit the key.
+
+## Paid tools over plain HTTP
+
+Every paid tool is also a normal x402 endpoint: `GET https://www.zultx.online/api/x402/<tool_name>` with the arguments as query parameters.
+
+```bash
+curl -i "https://www.zultx.online/api/x402/scan_token_whales?address=So11111111111111111111111111111111111111112"
+```
+
+Without payment the reply is HTTP `402` with a `PAYMENT-REQUIRED` header. An x402 HTTP client signs the payment and repeats
+the request with `PAYMENT-SIGNATURE`. The full description is at https://www.zultx.online/openapi.json
+
+## Which tool when
+
+| You want to | Call | Arguments |
+|---|---|---|
+| See where big money is going now | `get_trending_whales` | `chain` (optional) |
+| Check a token before buying | `get_token_trust_score` | `address` |
+| Get a one-line market summary | `get_market_pulse` | none |
+| Poll for new whale buys (bots) | `get_whale_feed` | `chain`, `min_usd`, `minutes`, `limit` (all optional) |
+| See buy and sell pressure on one token | `scan_token_whales` | `address` |
+| Find tokens several wallets are buying | `get_hot_tokens` | `chain`, `minutes`, `min_wallets`, `limit` (all optional) |
+| Look at one wallet's history | `track_whale_wallet` | `wallet`, `days` (optional, 1-7) |
+| Do full due diligence before a trade | `get_token_report` | `address` |
+
+`chain` is `solana` or `base`. It is detected from the address, so you can leave it out.
+
+## Call it without an MCP client
+
+```bash
+curl -s https://www.zultx.online/api/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_trending_whales","arguments":{}}}'
+```
+
+## Troubleshooting
+
+| You see | What to do |
+|---|---|
+| Redirect or failed connection | Use `https://www.zultx.online/api/mcp` (with `www`) |
+| HTTP 405 on GET | Expected. Send a POST with a JSON-RPC body |
+| `invalid_arguments` | The message includes a working example |
+| `rate_limited` | Free tools have a per-minute limit. Wait and retry |
+| `payments_unavailable` | Paid tools are temporarily off. Free tools still work |
+| `provider_busy` | The market data provider is busy. Retry in about a minute |
 
 ## Example prompts
 

@@ -1,0 +1,11 @@
+{
+  "name": "zultx-paid-call-example",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@x402/evm": "2.33.0",
+    "@x402/mcp": "2.33.0",
+    "viem": "^2.0.0"
+  }
+}
